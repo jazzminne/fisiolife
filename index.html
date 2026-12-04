@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="es" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FISIOLIFE: fisioterapia y rehabilitación en Ixtlán del Río</title>
+<meta name="description" content="Clínica de fisioterapia en Ixtlán del Río, Nayarit: rehabilitación deportiva, post quirúrgica y para adultos mayores, en consultorio o a domicilio.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FISIOLIFE: fisioterapia en Ixtlán del Río">
+<meta property="og:description" content="Rehabilitación física y deportiva en consultorio o a domicilio.">
+<meta property="og:image" content="img/fachada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  /* azul clínico y blanco; coral como acento que resalta */
+  --p-bg: #ffffff; --p-surface: #eef3fc; --p-ink: #0b1d45; --p-muted: #4b5a7a;
+  --p-accent: #1846c4; --p-accent-ink: #ffffff; --p-action: #1846c4; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b1d45; --p-inv-surface: #142b63; --p-inv-ink: #ffffff; --p-inv-muted: #b9c6e4;
+  --p-inv-accent: #ff8a5b; --p-inv-accent-ink: #0b1d45; --p-inv-action: #1846c4; --p-inv-action-ink: #ffffff;
+  --font-display: "Host Grotesk", system-ui, sans-serif; --font-text: "Host Grotesk", system-ui, sans-serif;
+  --display-weight: 500; --display-tracking: -0.035em;
+  --coral: #ff6b35;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<style>
+  /* acentos coral: el punto del logo y la palabra fuerte de la frase */
+  /* logo del cliente: se recorta el margen blanco de la imagen */
+  .logo-img { display: block; height: 48px; width: 142px; object-fit: cover; object-position: 87% 50%; }
+  .footer .nav__logo { background: #fff; padding: 10px 16px; border-radius: 12px; }
+  .footer .logo-img { height: 60px; width: 178px; }
+  .nav .nav__bar .nav__logo img.logo-img { height: 52px; width: 154px; max-width: none; max-height: none; }
+  @media (max-width: 639px) { .nav .nav__bar .nav__logo img.logo-img { height: 40px; width: 118px; } }
+  .hero h1 em { font-style: normal; color: var(--p-accent); }
+  .mo-wh__text strong { color: var(--coral); }
+  .ly-live::before { background: var(--coral) !important; }
+  /* galería: dos filas en las líneas del contenedor */
+  .wall { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: 1fr 1fr; gap: var(--gutter, 24px); height: min(64vh, 620px); }
+  .wall .frame { height: 100%; margin: 0; }
+  .wall .w-a { grid-column: span 7; }
+  .wall .w-b { grid-column: span 5; }
+  .wall .w-c, .wall .w-d, .wall .w-e { grid-column: span 4; }
+  @media (max-width: 767px) {
+    .wall { grid-template-columns: 1fr 1fr; grid-template-rows: none; height: auto; grid-auto-rows: 170px; }
+    .wall .w-a { grid-column: span 2; grid-row: span 2; }
+    .wall .w-b, .wall .w-c, .wall .w-d, .wall .w-e { grid-column: span 1; }
+  }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter, 24px); margin: 96px 0 0; }
+  .pillars > div { border-top: 2px solid var(--p-accent); padding-top: 20px; }
+  .pillars dt { font-weight: 600; font-size: 18px; margin-bottom: 8px; }
+  .pillars dt::first-letter { color: var(--coral); }
+  .pillars dd { margin: 0; color: var(--p-ink); font-size: 17px; line-height: 1.5; max-width: 34ch; }
+  @media (max-width: 767px) { .pillars { grid-template-columns: 1fr; margin-top: 48px; } }
+  .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); font-size: 18px; }
+  .contact-list a { color: inherit; }
+
+  /* menú: logo a la izquierda, enlaces y botón a la derecha */
+  .nav .nav__links { justify-content: flex-end; gap: 8px; }
+  .nav .nav__actions .btn { border-radius: 999px; padding-inline: 24px; }
+  /* hero en banda azul, como la referencia */
+  .hero-band { position: relative; overflow: hidden; background: #123c9c; color: #fff; display: flex; align-items: center; min-height: 100svh; padding-top: 72px; isolation: isolate; }
+  .hero-band__shapes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .hb-diag { position: absolute; top: 0; right: 0; width: 55%; height: 100%; background: #1c4fc4; clip-path: polygon(30% 0, 100% 0, 100% 100%, 75% 100%); }
+  .hb-diag--2 { width: 40%; background: #2a5fd6; clip-path: polygon(55% 0, 100% 0, 100% 60%); opacity: .7; }
+  .hb-circle { position: absolute; left: -12%; bottom: -55%; width: 70vw; height: 70vw; border-radius: 50%; background: #1a49b5; opacity: .75; }
+  .hero-band__media { position: absolute; top: 72px; right: 0; bottom: 0; width: 46%; clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
+  .hero-band__media img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; display: block; }
+  .hero-band > .wrap { position: relative; display: block; height: auto; }
+  .hero-band__text { max-width: min(640px, 52%); }
+  .hero-band h1 { color: #fff; font-size: clamp(40px, 5vw, 72px); line-height: 1.04; font-weight: 600; margin: 0 0 24px; }
+  .hero-band__lead { font-size: clamp(18px, 1.6vw, 24px); line-height: 1.4; color: #e3ebff; margin: 0 0 40px; max-width: 34ch; }
+  .hero-band__stat { display: inline-flex; flex-direction: column; background: #25d366; color: #0b1d45; padding: 22px 28px; margin-bottom: 40px; }
+  .hero-band__stat strong { font-family: var(--font-display); font-size: clamp(32px, 3.4vw, 46px); line-height: 1; font-weight: 600; letter-spacing: -0.03em; }
+  .hero-band__stat span { font-size: 22px; margin-top: 6px; }
+  .hero-band .hero-band__btn { background: #fff; color: #123c9c; border-radius: 999px; padding: 16px 40px; font-weight: 600; font-size: 18px; min-height: 56px; }
+  .hero-band .hero-band__btn:hover { background: #e8eeff; }
+  @media (max-width: 899px) {
+    .hero-band { flex-direction: column; align-items: stretch; padding-top: 56px; }
+    .hero-band__media { position: relative; top: auto; width: 100%; height: 34svh; order: 2; clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); }
+    .hero-band > .wrap { order: 1; padding-top: 32px; padding-bottom: 24px; }
+    .hero-band__text { max-width: none; }
+    .hero-band__lead { margin-bottom: 24px; }
+    .hero-band__stat { padding: 14px 20px; margin-bottom: 24px; }
+    .hero-band__stat span { font-size: 17px; }
+    .hero-band .btn-row .btn { width: 100%; }
+  }
+  /* botón flotante de WhatsApp */
+  .wa-float { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 60px; height: 60px; border-radius: 50%; background: #25d366; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.25); transition: transform .2s; }
+  .wa-float:hover { transform: translateY(-2px) scale(1.04); }
+  .wa-float svg { width: 32px; height: 32px; fill: #fff; }
+  @media (max-width: 899px) { .wa-float { bottom: 16px; right: 14px; width: 54px; height: 54px; } .wa-float svg { width: 28px; height: 28px; } }
+
+  /* quiénes somos: texto a la izquierda, panel azul con círculos y la foto al centro */
+  .about__label { text-transform: uppercase; letter-spacing: .12em; font-size: 14px; font-weight: 600; color: var(--p-accent); margin: 0 0 16px; }
+  .about__text h2 { margin: 0 0 32px; }
+  .about__text h2 em { font-style: normal; color: var(--p-accent); }
+  .about__text p { font-size: 18px; line-height: 1.6; color: var(--p-ink); margin: 0 0 18px; max-width: 56ch; }
+  .about__text .about__strong { font-weight: 600; color: var(--p-accent); }
+  .about__place { display: flex; align-items: center; gap: 10px; margin-top: 28px !important; font-weight: 500; }
+  .about__place svg { width: 22px; height: 22px; fill: #25d366; flex: none; }
+  .about__visual { position: relative; aspect-ratio: 1 / 1.05; background: #123c9c; overflow: hidden; display: grid; place-items: center; border-radius: var(--r-lg, 20px); }
+  .about__ring { position: absolute; border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .about__ring--1 { width: 125%; aspect-ratio: 1; background: #1c4fc4; }
+  .about__ring--2 { width: 92%; aspect-ratio: 1; background: #2a5fd6; }
+  .about__photo { position: relative; width: 66%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 10px solid #fff; box-shadow: 0 20px 50px rgba(5, 20, 60, .35); }
+  .about__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 35% 55%; display: block; transition: transform .6s var(--ease, ease); }
+  .about__visual:hover .about__photo img { transform: scale(1.03); }
+  .about__dot { position: absolute; width: 7%; aspect-ratio: 1; border-radius: 50%; background: #25d366; right: 16%; top: 14%; }
+  @media (max-width: 1023px) { .about__visual { margin-top: 32px; } }
+
+  /* quién te atiende: el encargado sobre un panel azul claro (el blanco de la foto se funde con multiply) */
+  .lead-pro__photo { position: relative; height: 100%; min-height: 360px; background: var(--p-surface); border-radius: var(--r-lg, 20px); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+  .lead-pro__circle { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: #d6e2fa; top: 12%; left: 50%; transform: translateX(-50%); }
+  .lead-pro__photo img { position: absolute; inset: 28px 0 0 0; width: 100%; height: calc(100% - 28px); object-fit: cover; object-position: 50% 0; mix-blend-mode: multiply; display: block; }
+  .lead-pro__name { font-family: var(--font-display); font-size: clamp(32px, 3.2vw, 48px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; margin: 0 0 20px; }
+  .lead-pro__creds { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; }
+  .lead-pro__creds li { display: flex; align-items: center; gap: 12px; font-size: 18px; color: var(--p-accent); font-weight: 500; }
+  .lead-pro__creds li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #25d366; flex: none; }
+  .lead-pro__quote { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.4; margin: 0 0 32px; padding-left: 20px; border-left: 4px solid var(--p-accent); max-width: 32ch; }
+  @media (max-width: 1023px) { .lead-pro__photo { height: 480px; } .lead-pro__text { margin-top: 32px; } #nosotros > .wrap { display: block; } #nosotros .lead-pro { margin-top: 72px; } }
+
+  /* servicios: la lista marca la altura; la foto la acompaña y nunca se sale de la sección */
+  #servicios .svc-grid { align-items: stretch; margin-top: var(--s-7, 40px); }
+  #servicios .svc-photo { height: auto; min-height: 420px; aspect-ratio: auto; }
+  #servicios .svc-photo .frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #servicios .rows li p { margin-bottom: 0; }
+  @media (max-width: 1023px) { #servicios .svc-photo { min-height: 320px; margin-top: 32px; } }
+
+  /* contacto: datos y botones a la izquierda, mapa de Google a la derecha */
+  .contact-map { position: relative; height: clamp(320px, 46vh, 440px); border-radius: var(--r-lg, 20px); overflow: hidden; background: var(--p-inv-surface); box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+  .contact-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 1; }
+  /* respaldo debajo del mapa: se ve si Google Maps no carga (sin internet) */
+  .contact-map__fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; color: #fff; text-decoration: none; background: radial-gradient(circle at 50% 45%, #1c4fc4 0 18%, #163f9e 18% 40%, #10306f 40%); }
+  .contact-map__fallback svg { width: 48px; height: 48px; fill: #25d366; margin-bottom: 8px; }
+  .contact-map__fallback strong { font-size: 22px; }
+  .contact-map__fallback em { font-style: normal; margin-top: 10px; text-decoration: underline; text-underline-offset: 4px; }
+  .contact-split .contact-list { font-size: 18px; }
+  footer#contacto { height: auto; min-height: 100svh; }
+  footer#contacto > .wrap { height: auto; grid-template-rows: auto auto; row-gap: 96px; }
+  @media (max-width: 1023px) { .contact-map { margin-top: 32px; height: 320px; } }
+
+  /* ===== ajustes para celular ===== */
+  @media (max-width: 639px) {
+    /* hero: cabe en una pantalla */
+    .hero-band { min-height: 0; }
+    .hero-band h1 { font-size: clamp(32px, 9.4vw, 40px); margin-bottom: 16px; }
+    .hero-band__lead { font-size: 16px; }
+    .hero-band__stat { padding: 12px 18px; margin-bottom: 20px; }
+    .hero-band__stat strong { font-size: 28px; }
+    .hero-band__stat span { font-size: 15px; }
+    .hero-band__media { height: 30svh; min-height: 200px; }
+    /* quiénes somos */
+    .about__text h2 { margin-bottom: 20px; }
+    .about__text p { font-size: 16px; }
+    .about__place { align-items: flex-start; padding-right: 56px; }
+    .about__visual { aspect-ratio: 1 / 0.92; }
+    #nosotros .lead-pro { margin-top: 48px; }
+    .lead-pro__photo { height: 400px !important; min-height: 0; }
+    .lead-pro__quote { font-size: 18px; padding-left: 16px; }
+    .lead-pro .btn-row .btn { width: 100%; justify-content: center; }
+    /* servicios: la foto arriba de la lista para que se vea al tocar cada servicio */
+    #servicios .svc-grid { display: flex; flex-direction: column-reverse; margin-top: 24px; }
+    #servicios .svc-photo { min-height: 240px; height: 240px; margin: 0 0 24px; }
+    /* enfoque: frase un poco más chica */
+    .mo-wh__text { font-size: clamp(24px, 7vw, 30px) !important; }
+    /* galería y contacto */
+    .wall { grid-auto-rows: 150px; }
+    .contact-map { height: 300px; }
+    .contact-split .btn-row .btn { width: 100%; justify-content: center; }
+    footer#contacto > .wrap { row-gap: 56px; }
+    .footer__legal { padding-right: 64px; }
+  }
+  @media (max-width: 379px) { .nav:not(.is-open) .nav__actions { display: none !important; } .nav .nav__bar .nav__toggle { margin-left: auto !important; } }
+  /* tablet */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .hero-band__media { height: 40svh; }
+    .lead-pro__photo { height: 520px !important; }
+    #servicios .svc-photo { min-height: 380px; }
+    .about__visual { aspect-ratio: auto; height: 480px; }
+    .about__photo { width: auto; height: 74%; }
+  }
+</style>
+</head>
+<body>
+<!-- type: service (clínica de fisioterapia)
+     deal: hero split, nav split, close photo, footer dark, rhythm dark-band, buttons arrow, mark wordmark (+ punto coral), grounds none
+     palette: azul y blanco del cliente (su volante y letrero), coral como acento. type: Host Grotesk.
+     moments: word-highlight en #nosotros -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Ir al contenido</a>
+    <a class="nav__logo" href="#top"><img class="logo-img" src="img/logo.png" alt="FISIOLIFE, readaptación física y deportiva" width="142" height="48"></a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#top">Inicio</a></div>
+      <div class="nav__item"><a class="nav__link" href="#servicios">Servicios</a></div>
+      <div class="nav__item"><a class="nav__link" href="#nosotros">Nosotros</a></div>
+      <div class="nav__item"><a class="nav__link" href="#galeria">Galería</a></div>
+      <div class="nav__item"><a class="nav__link" href="#contacto">Contacto</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://wa.me/523241058729">Agendar cita</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero-band" data-enter aria-labelledby="hero-h">
+    <div class="hero-band__shapes" aria-hidden="true"><span class="hb-diag"></span><span class="hb-diag hb-diag--2"></span><span class="hb-circle"></span></div>
+    <div class="hero-band__media">
+      <img src="img/photo-f25937607.jpg" alt="Fisioterapeuta colocando vendaje neuromuscular en el tobillo de un paciente" fetchpriority="high" data-source="stand-in" data-subject="terapia en consultorio">
+    </div>
+    <div class="wrap">
+      <div class="hero-text hero-band__text">
+        <h1 id="hero-h">Recupera tu movimiento y vive sin dolor en Ixtlán del Río</h1>
+        <p class="hero-band__lead">Fisioterapia deportiva, post quirúrgica y para adultos mayores, en consultorio o a domicilio.</p>
+        <div class="hero-band__stat"><strong>A domicilio</strong><span>y en consultorio</span></div>
+        <div class="btn-row">
+          <a class="btn hero-band__btn" href="https://wa.me/523241058729">Agendar mi cita</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="nosotros" aria-labelledby="nosotros-h">
+    <div class="wrap">
+      <div class="grid grid--middle about">
+        <div class="span-6 about__text">
+          <p class="about__label">Quiénes somos</p>
+          <h2 id="nosotros-h">Una clínica dedicada a tu <em>movilidad</em> y a vivir sin dolor.</h2>
+          <p>¿El dolor te limita? En <strong>FISIOLIFE</strong> tratamos problemas de movilidad y dolor de origen deportivo, traumatológico, post operatorio, laboral y postural. También ofrecemos terapia relajante y rehabilitación de secuelas de EVC.</p>
+          <p class="about__strong">Tu recuperación, con seguimiento de principio a fin.</p>
+          <p>Cada tratamiento es individualizado: te valoramos, diseñamos tu plan y damos seguimiento a cada etapa de tu rehabilitación, con un servicio de calidad en cada sesión.</p>
+          <p class="about__place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Av. Emilio M. González 181, Ixtlán del Río, Nayarit.</p>
+        </div>
+        <div class="span-6 about__visual" aria-hidden="false">
+          <div class="about__ring about__ring--1"></div>
+          <div class="about__ring about__ring--2"></div>
+          <div class="about__photo"><img src="img/fachada.jpg" alt="Clínica FISIOLIFE en la Av. Emilio M. González, de noche" loading="lazy" data-source="client" data-subject="la clínica"></div>
+          <span class="about__dot" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="grid grid--middle lead-pro">
+        <div class="span-4 lead-pro__photo">
+          <span class="lead-pro__circle" aria-hidden="true"></span>
+          <img src="img/encargado.png" alt="José Manuel García Gómez, fisioterapeuta responsable de FISIOLIFE" loading="lazy" width="510" height="1060" data-source="client" data-subject="el encargado">
+        </div>
+        <div class="span-7 start-6 lead-pro__text">
+          <p class="about__label">Quién te atiende</p>
+          <h3 class="lead-pro__name">José Manuel García Gómez</h3>
+          <ul class="lead-pro__creds">
+            <li>Licenciado en Fisioterapia</li>
+            <li>Licenciado en Cultura Física y Deporte</li>
+          </ul>
+          <p class="lead-pro__quote">“Te ayudo a rehabilitarte de lesiones en el sector deportivo, traumatológico, post operatorio, laboral y postural.”</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://wa.me/523241058729">Agendar con José Manuel<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="https://www.facebook.com/search/top?q=Fisiolife%20Ixtl%C3%A1n">Ver Facebook de Fisiolife</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="servicios" aria-labelledby="servicios-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="servicios-h">Servicios de rehabilitación <span class="muted">para cada etapa de tu recuperación.</span></h2></div>
+      <div class="grid grid--top svc-grid" data-peek>
+        <ul class="rows span-6">
+          <li data-peek-to="respiratoria" tabindex="0"><span class="rows__name">Terapia respiratoria</span><p>Ejercicios y técnicas para mejorar tu capacidad pulmonar y respirar con menos esfuerzo.</p></li>
+          <li data-peek-to="mayores" tabindex="0"><span class="rows__name">Rehabilitación para adultos mayores</span><p>Fuerza, equilibrio y movilidad para mantener tu independencia y prevenir caídas.</p></li>
+          <li data-peek-to="post" tabindex="0"><span class="rows__name">Terapia post quirúrgica</span><p>Recupera fuerza y rango de movimiento después de tu cirugía, paso a paso.</p></li>
+          <li data-peek-to="paliativos" tabindex="0"><span class="rows__name">Pacientes paliativos</span><p>Terapia enfocada en aliviar molestias y dar comodidad y calidad de vida.</p></li>
+          <li data-peek-to="deportiva" tabindex="0"><span class="rows__name">Rehabilitación deportiva</span><p>Esguinces, desgarres y sobrecargas: vuelve a tu deporte con un plan por fases.</p></li>
+        </ul>
+        <div class="frame frame--photo svc-photo span-6 start-7">
+          <img class="frame__img" data-peek-for="respiratoria" src="img/photo-f1396905-960.jpg" alt="Inspirómetro de incentivo para ejercicios respiratorios" data-source="stand-in" data-subject="terapia respiratoria">
+          <img class="frame__img" data-peek-for="mayores" src="img/photo-f67087326-960.jpg" alt="Tablero de ejercicios de motricidad fina sobre una mesa de terapia" data-source="stand-in" data-subject="adultos mayores" hidden>
+          <img class="frame__img" data-peek-for="post" src="img/photo-f194578829-960.jpg" alt="Electrodos de terapia sobre la rodilla de un paciente después de una cirugía" data-source="stand-in" data-subject="terapia post quirúrgica" hidden>
+          <img class="frame__img" data-peek-for="paliativos" src="img/photo-f25937607-960.jpg" alt="Fisioterapeuta atendiendo con cuidado a un paciente en camilla" data-source="stand-in" data-subject="pacientes paliativos" hidden>
+          <img class="frame__img" data-peek-for="deportiva" src="img/photo-f97181179-960.jpg" alt="Fisioterapeuta colocando vendaje en la rodilla de una deportista" data-source="stand-in" data-subject="rehabilitación deportiva" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="enfoque" data-moment="word-highlight" aria-label="Nuestro enfoque">
+    <div class="wrap">
+      <p class="t-label">Nuestro enfoque</p>
+      <p class="mo-wh__text">En FISIOLIFE no te damos una rutina genérica. Evaluamos cómo te mueves, te explicamos qué pasa y armamos contigo un plan para que salgas de cada sesión <strong>moviéndote mejor</strong> que como llegaste.</p>
+      <dl class="pillars">
+        <div><dt>01 · Valoración</dt><dd>Revisamos tu historia, tu postura y tu rango de movimiento antes de tratarte.</dd></div>
+        <div><dt>02 · Plan por fases</dt><dd>Objetivos claros por semana, del alivio del dolor al regreso a tu actividad.</dd></div>
+        <div><dt>03 · Consultorio o casa</dt><dd>Te atendemos en la clínica o vamos a tu domicilio con el equipo necesario.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="domicilio" aria-labelledby="domicilio-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-6">
+          <h2 id="domicilio-h">Fisioterapia a domicilio <span class="muted">si no puedes salir de casa.</span></h2>
+          <p class="t-lead">Personal especializado con el equipo necesario para pacientes post operados, adultos mayores y pacientes paliativos.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="tel:+523241058729">Llamar al 324 105 8729</a></div>
+        </div>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" src="img/photo-f194578829-960.jpg" alt="Electroterapia en la rodilla de un paciente" loading="lazy" data-source="stand-in" data-subject="equipo de rehabilitación">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="galeria" aria-labelledby="galeria-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="galeria-h">Galería <span class="muted">de la clínica y las terapias.</span></h2></div>
+      <div class="wall">
+        <figure class="frame frame--photo w-a"><img class="frame__img" src="img/fachada.jpg" alt="Ventanales iluminados de FISIOLIFE sobre la avenida" loading="lazy" style="object-position: 30% 55%" data-source="client" data-subject="la clínica"></figure>
+        <figure class="frame frame--photo w-b"><img class="frame__img" src="img/photo-f194578829-960.jpg" alt="Sesión de electroterapia en rodilla" loading="lazy" data-source="stand-in" data-subject="electroterapia"></figure>
+        <figure class="frame frame--photo w-c"><img class="frame__img" src="img/photo-f8302184-500.jpg" alt="Vendaje neuromuscular en cuello" loading="lazy" data-source="stand-in" data-subject="vendaje"></figure>
+        <figure class="frame frame--photo w-d"><img class="frame__img" src="img/photo-f67087326-960.jpg" alt="Material de terapia ocupacional" loading="lazy" data-source="stand-in" data-subject="terapia"></figure>
+        <figure class="frame frame--photo w-e"><img class="frame__img" src="img/photo-f97181179-960.jpg" alt="Vendaje neuromuscular en rodilla" loading="lazy" data-source="stand-in" data-subject="terapia"></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contacto" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta contact-split">
+      <div class="grid grid--middle">
+        <div class="span-5 stack-6">
+          <div class="section-head">
+            <h2 id="close-h">Agenda tu cita</h2>
+            <p class="t-lead">Escríbenos por WhatsApp o llámanos; te damos cita esta misma semana.</p>
+          </div>
+          <ul class="contact-list">
+            <li><address style="font-style:normal">Avenida Emilio M. González #181<br>Ixtlán del Río, Nayarit, C.P. 63940</address></li>
+            <li><a href="tel:+523241058729">Tel. 324 105 8729</a></li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://wa.me/523241058729">Agendar cita<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Avenida%20Emilio%20M.%20Gonz%C3%A1lez%20181%2C%20Ixtl%C3%A1n%20del%20R%C3%ADo%2C%20Nayarit%2063940">Cómo llegar</a>
+          </div>
+        </div>
+        <div class="span-7 start-6 contact-map">
+          <a class="contact-map__fallback" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Emilio%20M.%20Gonz%C3%A1lez%20181%2C%20Ixtl%C3%A1n%20del%20R%C3%ADo%2C%20Nayarit%2063940"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><strong>Av. Emilio M. González 181</strong><span>Ixtlán del Río, Nayarit</span><em>Ver ubicación en Google Maps</em></a>
+          <iframe title="Mapa de ubicación de FISIOLIFE en Ixtlán del Río" src="https://www.google.com/maps?q=Avenida%20Emilio%20M.%20Gonz%C3%A1lez%20181%2C%20Ixtl%C3%A1n%20del%20R%C3%ADo%2C%20Nayarit%2063940&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img class="logo-img" src="img/logo.png" alt="FISIOLIFE, readaptación física y deportiva" width="142" height="48"></a>
+          <p class="footer__lede">Readaptación física y deportiva en Ixtlán del Río, Nayarit.</p>
+        </div>
+        <div class="span-5 footer__col"><h3>Contacto</h3><ul><li><a href="https://wa.me/523241058729">WhatsApp 324 105 8729</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Emilio%20M.%20Gonz%C3%A1lez%20181%2C%20Ixtl%C3%A1n%20del%20R%C3%ADo%2C%20Nayarit%2063940">Ver en Google Maps</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Menú</h3><ul><li><a href="#top">Inicio</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#galeria">Galería</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 FISIOLIFE</span>
+        <span class="credits">Fotos de muestra: Jackfruitlove, Shixart1985, Ashashyou, Johntex y Tilia (Wikimedia Commons, CC BY / CC BY-SA / dominio público), U.S. Air Force (dominio público)</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/523241058729" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
