@@ -124,8 +124,9 @@
 
   /* quién te atiende: el encargado sobre un panel azul claro (el blanco de la foto se funde con multiply) */
   .lead-pro__photo { position: relative; height: 100%; min-height: 360px; background: var(--p-surface); border-radius: var(--r-lg, 20px); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
-  .lead-pro__circle { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: #d6e2fa; top: 12%; left: 50%; transform: translateX(-50%); }
-  .lead-pro__photo img { position: absolute; inset: 28px 0 0 0; width: 100%; height: calc(100% - 28px); object-fit: cover; object-position: 50% 0; mix-blend-mode: multiply; display: block; }
+  .lead-pro__circle { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: #d6e2fa; top: 14%; right: 2%; }
+  /* medio cuerpo completo: la foto entera, centrada abajo; los bordes recortados se desvanecen en el panel */
+  .lead-pro__photo img { position: absolute; bottom: 0; right: 0; height: 92%; width: auto; max-width: none; mix-blend-mode: multiply; display: block; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%); mask-image: linear-gradient(to right, transparent 0, #000 12%); }
   .lead-pro__name { font-family: var(--font-display); font-size: clamp(32px, 3.2vw, 48px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; margin: 0 0 20px; }
   .lead-pro__creds { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; }
   .lead-pro__creds li { display: flex; align-items: center; gap: 12px; font-size: 18px; color: var(--p-accent); font-weight: 500; }
@@ -169,7 +170,7 @@
     .about__place { align-items: flex-start; padding-right: 56px; }
     .about__visual { aspect-ratio: 1 / 0.92; }
     #nosotros .lead-pro { margin-top: 48px; }
-    .lead-pro__photo { height: 400px !important; min-height: 0; }
+    .lead-pro__photo { height: auto !important; aspect-ratio: 0.58; min-height: 0; }
     .lead-pro__quote { font-size: 18px; padding-left: 16px; }
     .lead-pro .btn-row .btn { width: 100%; justify-content: center; }
     /* servicios: la foto arriba de la lista para que se vea al tocar cada servicio */
@@ -188,7 +189,7 @@
   /* tablet */
   @media (min-width: 640px) and (max-width: 1023px) {
     .hero-band__media { height: 40svh; }
-    .lead-pro__photo { height: 520px !important; }
+    .lead-pro__photo { height: auto !important; aspect-ratio: 0.58; max-width: 420px; }
     #servicios .svc-photo { min-height: 380px; }
     .about__visual { aspect-ratio: auto; height: 480px; }
     .about__photo { width: auto; height: 74%; }
