@@ -189,6 +189,14 @@
     footer#contacto > .wrap { row-gap: 56px; }
     .footer__legal { padding-right: 64px; }
   }
+  /* menú móvil: opciones arriba y la foto del volante en círculo abajo */
+  .nav__media { display: none; }
+  @media (max-width: 1023px) {
+    .nav.is-open .nav__links { justify-content: flex-start; padding-top: var(--s-2); }
+    .nav.is-open .nav__media { display: block; width: min(68vw, 300px, calc(100svh - 500px)); height: auto; aspect-ratio: 1; margin: var(--s-6, 32px) auto 0; border-radius: 50%; box-shadow: 0 0 0 10px #eef3fc; flex: none; }
+  }
+  body:has(.nav.is-open) .wa-float, body.nav-locked .wa-float { display: none; }
+  @media (max-height: 600px) { .nav.is-open .nav__media { display: none; } }
   @media (max-width: 379px) { .nav:not(.is-open) .nav__actions { display: none !important; } .nav .nav__bar .nav__toggle { margin-left: auto !important; } }
   /* tablet */
   @media (min-width: 640px) and (max-width: 1023px) {
@@ -215,6 +223,7 @@
       <div class="nav__item"><a class="nav__link" href="#nosotros">Nosotros</a></div>
       <div class="nav__item"><a class="nav__link" href="#galeria">Galería</a></div>
       <div class="nav__item"><a class="nav__link" href="#contacto">Contacto</a></div>
+      <img class="nav__media" src="img/menu-circulo.png" alt="" aria-hidden="true" width="510" height="510" loading="lazy">
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="https://wa.me/523241058729">Agendar cita</a>
